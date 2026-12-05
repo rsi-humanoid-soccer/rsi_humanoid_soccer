@@ -254,3 +254,8 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); letter-spacing: -0.045em; }
 #overview .innovation-grid article { min-height: 150px; padding: 18px; }
 #overview .innovation-grid h3 { font-size: 0.8rem; margin-top: 22px; }
 #overview .innovation-grid p { font-size: 0.65rem; }
+
+/* 12-05 (3): hero text uses the full content width instead of wrapping early */
+.hero h1 { max-width: none; }
+.hero-positioning { max-width: 1000px; }
+.hero-copy { max-width: 960px; }
