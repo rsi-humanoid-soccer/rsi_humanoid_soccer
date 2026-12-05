@@ -219,17 +219,3 @@ pre { background: var(--ink); color: #d7f8ee; font: 0.72rem/1.7 var(--mono); mar
 @media (max-width: 860px) { .version-strip { grid-template-columns: repeat(2, 1fr); } }
 .version-row-label { color: var(--teal); font: 700 0.73rem/1.2 var(--mono); letter-spacing: 0.08em; margin: 30px 0 0; }
 .version-row-label:first-of-type { margin-top: 22px; }
-
-/* 12-05: simulation result players */
-.sim-player { margin-top: 34px; }
-.sim-player video, .sim-pair video, .evo-item video { aspect-ratio: 16 / 9; background: var(--ink); display: block; width: 100%; }
-.sim-player-narrow { margin-left: auto; margin-right: auto; max-width: 900px; }
-.task-row .sim-player { margin-top: 0; }
-.sim-pair { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
-.stat-unit { color: var(--muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0; }
-.evo-list { display: grid; gap: 34px; margin-top: 48px; }
-.evo-item { margin: 0; }
-.evo-item figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
-.evo-item strong { color: var(--ink); margin-right: 8px; }
-.inherit-section { padding-top: 0; }
-@media (max-width: 720px) { .sim-pair { grid-template-columns: 1fr; } }
