@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="RSI-HumanoidSoccer: training Kick and Dribble skills from a single reference motion." />
-    <title>RSI-HumanoidSoccer — Kick and Dribble from a Single Reference Motion</title>
+    <meta name="description" content="RSI-HumanoidSoccer: learning generalized humanoid soccer skills (kicking, dribbling, ball stopping) with human-in-the-loop recursive self-improvement." />
+    <title>RSI-HumanoidSoccer — Learning Generalized Soccer Skills with Human-in-the-Loop Recursive Self-Improvement</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,8 +14,11 @@
     <header class="site-header">
       <a class="brand" href="#top" aria-label="RSI-HumanoidSoccer home">RSI<span>.</span></a>
       <nav aria-label="Primary navigation">
+        <a href="#video">Video</a>
         <a href="#overview">Overview</a>
-        <a href="#videos">Videos</a>
+        <a href="#results">Results</a>
+        <a href="#versions">Versions</a>
+        <a href="#videos">Real robot</a>
         <a href="#design">Design</a>
         <a href="#resources">Resources</a>
         <a href="#citation">Citation</a>
@@ -26,124 +29,117 @@
     <main id="top">
       <section class="hero section-shell">
         <p class="eyebrow">HUMAN-IN-THE-LOOP RECURSIVE SELF-IMPROVEMENT</p>
-        <h1>Training Kick and Dribble Skills from a <em>Single Reference Motion.</em></h1>
+        <h1>Learning Generalized Soccer Skills with <em>Human-in-the-Loop Recursive Self-Improvement.</em></h1>
         <p class="hero-positioning">
-          One motion is enough to teach a humanoid a complex skill.
+          A researcher and a coding agent improve a skill version by version; every version inherits the data of the ones before it.
         </p>
         <p class="hero-copy">
-          Start from a single reference motion, and let a language model plan the rest. No hand-tuned reward iterations, no adversarial motion prior, no motion dataset collected for the task. The loop trains a humanoid Kick over a range of ball positions and a Dribble that follows changes of direction.
+          With this loop we train three humanoid soccer skills over their full range of initial conditions: kicking a ball placed up to ±80° and 0.5–1.5&nbsp;m away, dribbling in any direction, and stopping a ball that rolls in from up to ±60°. The learner, the evaluation environment and the success criteria stay frozen; what changes between versions is the task distribution, the reward, domain randomization and hyperparameters.
         </p>
         <div class="authors" id="authors" aria-label="Authors"></div>
         <div class="hero-actions">
-          <a class="button button-primary" id="paper-link" href="#resources">Paper <span>↓</span></a>
+          <a class="button button-primary" href="#video">Video <span>▶</span></a>
+          <a class="button button-secondary" id="paper-link" href="#resources">Paper <span>↓</span></a>
           <a class="button button-secondary" id="code-link" href="https://github.com/rsi-humanoid-soccer/rsi_humanoid_soccer" target="_blank" rel="noreferrer">Code <span>↗</span></a>
         </div>
         <p class="publication-note" id="publication-note"></p>
-
       </section>
 
       <section class="signal-strip" aria-label="Overview">
-        <div><span class="signal-number">01</span> One reference motion</div>
-        <div><span class="signal-number">02</span> LLM-planned versions</div>
-        <div><span class="signal-number">03</span> Data inherited between versions</div>
+        <div><span class="signal-number">01</span> Researcher + coding agent, version by version</div>
+        <div><span class="signal-number">02</span> Data inherited across versions</div>
+        <div><span class="signal-number">03</span> Kick · Dribble · Stop the ball</div>
+      </section>
+
+      <section id="video" class="section-shell method-section">
+        <div class="section-intro">
+          <p class="eyebrow">SUPPLEMENTARY VIDEO</p>
+          <h2>Three skills, one loop.</h2>
+          <p>All simulation footage shows final policies with deterministic actions in the frozen evaluation environments. Grid episodes are taken by a fixed rule, not selected; failures are kept and marked red.</p>
+        </div>
+        <div class="sim-player">
+          <video controls playsinline preload="none" poster="assets/posters/sim/supplementary.jpg"><source src="assets/videos/sim/supplementary.mp4" type="video/mp4" /></video>
+        </div>
       </section>
 
       <section id="overview" class="section-shell method-section">
         <div class="section-intro">
           <p class="eyebrow">OVERVIEW</p>
-          <h2>One reference. One loop. Real-world skills.</h2>
+          <h2>One version of a skill.</h2>
           <p>
-            A kick trained from one reference motion usually works for only one ball position, and getting beyond that normally means rounds of reward tuning by hand. Here, the language model does that work instead. Once a first kick policy exists, it plans each new version from the failure statistics and a short note of human feedback, so the human only watches and says what looks wrong. The best policy's rollouts, failures included, carry into the next version; its weights do not.
+            Each version trains a policy with parallel offline-to-online Q-learning on 1024 simulated environments. A frozen evaluation scores it on a fixed grid, and the coding agent reads the statistics while the researcher watches rollouts. Either side may propose the next change, and it is made only when both agree. The next version starts from fresh weights but inherits the rollouts of earlier versions, failures included, relabelled with its own reward.
           </p>
         </div>
-        <figure class="evidence-figure">
-          <div class="evidence-heading">
-            <p class="eyebrow">FIG. 01 · OVERVIEW</p>
-            <h3>From a reference motion to a locked policy in the real world.</h3>
-          </div>
-          <div class="evidence-grid evidence-grid-single">
-            <article>
-              <img src="assets/figures/rsi_concept.png" alt="Overview: (a) a reference motion shown as fading robot poses, (b) the loop of training, human feedback, LLM prompt and LLM output as a diff, (c) the evaluation range painted on the simulator ground, (d) a real-robot frame." />
-              <p><strong>(a)</strong> The single reference motion. <strong>(b)</strong> One version: train two seeds, keep the best checkpoint, a human writes a sentence of feedback, the LLM outputs the changes of the next version as a diff. <strong>(c)</strong> The start range of Kick (yellow) and the target directions of Dribble (blue). <strong>(d)</strong> The policy on the real robot. Text in the fields is an example, and the frames are illustrations.</p>
+        <div class="sim-player sim-player-narrow"><video controls muted loop playsinline preload="none" poster="assets/posters/sim/loop.jpg"><source src="assets/videos/sim/loop.mp4" type="video/mp4" /></video></div>
+        <div class="innovation-grid">
+          <article><span>01</span><h3>Researcher</h3><p>Fixes the target range and success criteria before the loop, watches rollouts of every version, and agrees on each change.</p></article>
+          <article><span>02</span><h3>Coding agent</h3><p>Claude Code with Claude Opus 5.5. It edits the task, reward, randomization and hyperparameters; the evaluator is read-only.</p></article>
+          <article><span>03</span><h3>Frozen evaluation</h3><p>The final domain setting, a fixed grid of episodes and fixed success criteria, the same for every version and every baseline.</p></article>
+          <article><span>04</span><h3>Data inheritance</h3><p>Rollouts of earlier versions, failures included, fill part of every training batch of the next version.</p></article>
+        </div>
+      </section>
+
+      <section id="results" class="research-section">
+        <div class="section-shell">
+          <p class="eyebrow">RESULTS · SIMULATION</p>
+          <h2>Final policies over the full range.</h2>
+          <p class="research-lead">One episode per grid cell, aligned at the key event; the border turns green or red when the outcome is known. The number is the frozen evaluation over all episodes.</p>
+          <div class="task-list">
+            <article class="task-row">
+              <header class="task-summary">
+                <p class="research-tag">KICK · 270 EPISODES</p>
+                <h3>98.1% <small class="stat-unit">success without falling</small></h3>
+                <p>Ball at ±80° × 0.5–1.5&nbsp;m. Success: real foot contact, ≥1&nbsp;m along the target, ≤60° direction error. Kick success 99.3%, falls 1.9%.</p>
+              </header>
+              <div class="sim-player"><video controls muted loop playsinline preload="none" poster="assets/posters/sim/kick_grid.jpg"><source src="assets/videos/sim/kick_grid.mp4" type="video/mp4" /></video></div>
+            </article>
+            <article class="task-row">
+              <header class="task-summary">
+                <p class="research-tag">DRIBBLE · 256 EPISODES EACH</p>
+                <h3>98.0% · 77.3%</h3>
+                <p>Eight fixed directions: ≥10&nbsp;m without falling (98.0%). One random direction change after 10&nbsp;s: ≥5&nbsp;m along both targets (77.3%). Falls 0.8%.</p>
+              </header>
+              <div class="sim-pair"><video controls muted loop playsinline preload="none" poster="assets/posters/sim/dribble_dir8.jpg"><source src="assets/videos/sim/dribble_dir8.mp4" type="video/mp4" /></video><video controls muted loop playsinline preload="none" poster="assets/posters/sim/dribble_seg.jpg"><source src="assets/videos/sim/dribble_seg.mp4" type="video/mp4" /></video></div>
+            </article>
+            <article class="task-row">
+              <header class="task-summary">
+                <p class="research-tag">STOP THE BALL · 256 EPISODES</p>
+                <h3>84.8% <small class="stat-unit">strict success</small></h3>
+                <p>Balls roll in from 2–4&nbsp;m, ±60°, 0.5–1.5&nbsp;m/s and pass beside the robot; the ball must end close and still for the final second. Falls 1.2%.</p>
+              </header>
+              <div class="sim-player"><video controls muted loop playsinline preload="none" poster="assets/posters/sim/stop_grid.jpg"><source src="assets/videos/sim/stop_grid.mp4" type="video/mp4" /></video></div>
             </article>
           </div>
-        </figure>
-              <div class="innovation-grid">
-            <article><span>01</span><h3>Single reference</h3><p>One generated reference motion starts the first version, shared by Kick and Dribble. No expert demonstration is collected for the task.</p></article>
-            <article><span>02</span><h3>LLM planning</h3><p>The LLM may change the task distribution, reward terms, domain randomization, hyperparameters and thresholds, and nothing about the evaluator.</p></article>
-            <article><span>03</span><h3>Human feedback</h3><p>A human watches the best checkpoint of each version and writes a sentence, for example which behavior is weak.</p></article>
-            <article><span>04</span><h3>Data inheritance</h3><p>The best policy's rollouts, failures included, fill part of every training batch of the next version, which starts from fresh weights.</p></article>
-          </div>
-          <figure class="evidence-figure">
-            <div class="evidence-heading">
-              <p class="eyebrow">FIG. 02 · GENERATIONS</p>
-              <h3>The same task, generation by generation.</h3>
-            </div>
-            <p class="version-row-label">KICK</p>
-            <div class="version-strip">
-              <figure class="version-card">
-                <span class="version-badge">gen 1</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/kick_gen1.jpg"><source src="assets/videos/versions/kick_gen1.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="add">+ recovery after kick</li></ul>
-              </figure>
-              <figure class="version-card">
-                <span class="version-badge">gen 2</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/kick_gen2.jpg"><source src="assets/videos/versions/kick_gen2.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="add">+ terrain</li></ul>
-              </figure>
-              <figure class="version-card">
-                <span class="version-badge">gen 3</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/kick_gen3.jpg"><source src="assets/videos/versions/kick_gen3.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="add">+ joint gains</li><li class="add">+ actuator model</li></ul>
-              </figure>
-              <figure class="version-card">
-                <span class="version-badge">gen 4</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/kick_gen4.jpg"><source src="assets/videos/versions/kick_gen4.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="add">+ observation noise</li><li class="add">+ recovery trigger</li></ul>
-              </figure>
-              <figure class="version-card">
-                <span class="version-badge">gen 5</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/kick_gen5.jpg"><source src="assets/videos/versions/kick_gen5.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="add">+ wider domain</li></ul>
-              </figure>
-            </div>
-            <figcaption class="version-note">Generations of the Kick policy, each run in the final environment from the same initial state. The first three were trained for earlier versions of the environment and fall in it; the last two were trained for it. Under each generation, what it changes with respect to the previous one (red: removed, green: added).</figcaption>
-            <p class="version-row-label">DRIBBLE</p>
-            <div class="version-strip">
-              <figure class="version-card">
-                <span class="version-badge">gen 1</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/dribble_gen1.jpg"><source src="assets/videos/versions/dribble_gen1.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="add">+ reward</li><li class="add">+ direction ±60°</li></ul>
-              </figure>
-              <figure class="version-card">
-                <span class="version-badge">gen 2</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/dribble_gen2.jpg"><source src="assets/videos/versions/dribble_gen2.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="del">- direction ±60°</li><li class="add">+ direction fixed 0°</li></ul>
-              </figure>
-              <figure class="version-card">
-                <span class="version-badge">gen 3</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/dribble_gen3.jpg"><source src="assets/videos/versions/dribble_gen3.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="add">+ reward shaping</li><li class="add">+ direction ±20°</li></ul>
-              </figure>
-              <figure class="version-card">
-                <span class="version-badge">gen 4</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/dribble_gen4.jpg"><source src="assets/videos/versions/dribble_gen4.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="del">- direction ±20°</li><li class="add">+ direction ±40°</li></ul>
-              </figure>
-              <figure class="version-card">
-                <span class="version-badge">gen 5</span>
-                <video muted loop playsinline preload="none" poster="assets/posters/versions/dribble_gen5.jpg"><source src="assets/videos/versions/dribble_gen5.mp4" type="video/mp4" /></video>
-                <ul class="diff"><li class="add">+ reward fix</li></ul>
-              </figure>
-            </div>
-            <figcaption class="version-note">Generations of the Dribble policy, each recorded in the final environment from the same initial state. Under each generation, what it changes with respect to the previous one shown.</figcaption>
-          </figure>
+        </div>
+      </section>
+
+      <section id="versions" class="section-shell method-section">
+        <div class="section-intro">
+          <p class="eyebrow">VERSION BY VERSION</p>
+          <h2>The same episodes, across versions.</h2>
+          <p>Every version is scored in the same frozen environment. Intermediate versions were trained for narrower tasks and score lower there; we report them as they are, including a student that is worse than its teacher.</p>
+        </div>
+        <div class="evo-list">
+          <figure class="evo-item"><video controls muted loop playsinline preload="none" poster="assets/posters/sim/evo_kick.jpg"><source src="assets/videos/sim/evo_kick.mp4" type="video/mp4" /></video><figcaption><strong>Kick</strong> K1 scripted expert 28.1% → K2 57.0% → K3 hybrid expert 96.7% → K4 final 98.1%</figcaption></figure>
+          <figure class="evo-item"><video controls muted loop playsinline preload="none" poster="assets/posters/sim/evo_dribble.jpg"><source src="assets/videos/sim/evo_dribble.mp4" type="video/mp4" /></video><figcaption><strong>Dribble</strong> (8 directions) D1 velocity teacher 80.9% → D2–D4 straight-ahead versions 1.2% / 28.9% / 84.8% → D5 final 98.0%</figcaption></figure>
+          <figure class="evo-item"><video controls muted loop playsinline preload="none" poster="assets/posters/sim/evo_stop.jpg"><source src="assets/videos/sim/evo_stop.mp4" type="video/mp4" /></video><figcaption><strong>Stop the ball</strong> S1 hierarchical teacher 62.5% → S2 first student 57.0% → S3 final 84.8%</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="inheritance" class="section-shell method-section inherit-section">
+        <div class="section-intro">
+          <p class="eyebrow">INHERITED DATA</p>
+          <h2>Without inherited data, the final design learns far less.</h2>
+          <p>The same final design, trained online only. Kicking and ball stopping are still at 0% after 12 GPU hours, with every episode falling; dribbling reaches 5.9% with a direction change, against 77.3% with inherited data at the same step count.</p>
+        </div>
+        <div class="sim-player sim-player-narrow"><video controls muted loop playsinline preload="none" poster="assets/posters/sim/inherit.jpg"><source src="assets/videos/sim/inherit.mp4" type="video/mp4" /></video></div>
       </section>
 
       <section id="videos" class="research-section">
         <div class="section-shell">
           <p class="eyebrow">REAL ROBOT</p>
-          <h2>Kick and Dribble on a real humanoid.</h2>
+          <h2>Earlier versions on a real humanoid.</h2>
+          <p class="research-lead">These clips show earlier kick and dribble policies, not the final policies above. Real-robot tests of the final policies on a fixed grid are in progress.</p>
           <div class="task-list">
             <article class="task-row">
               <header class="task-summary">
@@ -168,7 +164,7 @@
               <header class="task-summary">
                 <p class="research-tag">OURS · 8 CLIPS</p>
                 <h3>Our kick</h3>
-                <p>Our kick policy.</p>
+                <p>An earlier version of our kick policy.</p>
               </header>
               <div class="clip-grid">
                 <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_1.mp4" type="video/mp4" /></video>
@@ -185,7 +181,7 @@
               <header class="task-summary">
                 <p class="research-tag">DRIBBLE · 3 CLIPS</p>
                 <h3>Dribble</h3>
-                <p>Carrying the ball while following changes of direction.</p>
+                <p>An earlier dribble policy, carrying the ball while following changes of direction.</p>
               </header>
               <div class="clip-grid">
                 <video controls muted loop playsinline preload="none"><source src="assets/videos/real/dribble_1.mp4" type="video/mp4" /></video>
@@ -214,9 +210,9 @@
         <p class="eyebrow">DESIGN</p>
         <h2>What stays fixed, and what changes.</h2>
         <div class="resource-grid">
-          <div class="resource-card"><h3>Fixed</h3><p>The RL solver, the evaluator, the success criteria and the real-robot evaluation grid.</p></div>
-          <div class="resource-card"><h3>Changed by the LLM</h3><p>The task distribution, reward terms, domain randomization, hyperparameters and thresholds, one version at a time.</p></div>
-          <div class="resource-card"><h3>The human</h3><p>Watches the best checkpoint of each version, writes a sentence of feedback, and declares when to stop.</p></div>
+          <div class="resource-card"><h3>Fixed</h3><p>The learner of each stage, the evaluation environment, the success criteria and the real-robot evaluation grid.</p></div>
+          <div class="resource-card"><h3>Changed between versions</h3><p>The task distribution, reward terms, domain randomization and hyperparameters, one version at a time, when the researcher and the agent agree.</p></div>
+          <div class="resource-card"><h3>Carried forward</h3><p>The rollouts of earlier versions, failures included. Weights are not inherited; each version starts from a fresh network.</p></div>
         </div>
       </section>
 
@@ -254,7 +250,7 @@
         <div class="citation-block">
           <button id="copy-citation" class="copy-button" type="button">Copy BibTeX</button>
           <pre id="citation-text">@misc{rsi_humanoid_soccer,
-  title  = {RSI-HumanoidSoccer: Training Kick and Dribble Skills from a Single Reference Motion},
+  title  = {RSI-HumanoidSoccer: Learning Generalized Soccer Skills with Human-in-the-Loop Recursive Self-Improvement},
   author = {Anonymous},
   year   = {2026},
   note   = {Under review}
@@ -264,7 +260,7 @@
     </main>
 
     <footer class="site-footer section-shell">
-      <p>RSI-HumanoidSoccer — Training Kick and Dribble Skills from a Single Reference Motion</p>
+      <p>RSI-HumanoidSoccer — Learning Generalized Soccer Skills with Human-in-the-Loop Recursive Self-Improvement</p>
       <p>© <span id="year"></span> Anonymous authors</p>
     </footer>
 
