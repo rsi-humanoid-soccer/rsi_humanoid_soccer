@@ -28,10 +28,10 @@
         <p class="eyebrow">HUMAN-IN-THE-LOOP RECURSIVE SELF-IMPROVEMENT</p>
         <h1>Learning Generalized Soccer Skills with <em>Human-in-the-Loop Recursive Self-Improvement.</em></h1>
         <p class="hero-positioning">
-          One motion is enough to teach a humanoid a complex skill.
+          A human and a coding agent improve a skill version by version, and every version inherits the data of the last.
         </p>
         <p class="hero-copy">
-          Start from a single reference motion, and let a language model plan the rest. No hand-tuned reward iterations, no adversarial motion prior, no motion dataset collected for the task. The loop trains a humanoid Kick over a range of ball positions and a Dribble that follows changes of direction.
+          Each version is trained with parallel offline-to-online Q-learning, scored by a frozen evaluator, and guided by human feedback; a coding agent turns the feedback into the next version's changes and keeps what it learned in an experience library. The loop trains a humanoid Kick over a range of ball positions and a Dribble that follows changes of direction.
         </p>
         <div class="authors" id="authors" aria-label="Authors"></div>
         <div class="hero-actions">
@@ -43,17 +43,17 @@
       </section>
 
       <section class="signal-strip" aria-label="Overview">
-        <div><span class="signal-number">01</span> One reference motion</div>
-        <div><span class="signal-number">02</span> LLM-planned versions</div>
+        <div><span class="signal-number">01</span> Human feedback on every version</div>
+        <div><span class="signal-number">02</span> Agent-written changes and an experience library</div>
         <div><span class="signal-number">03</span> Data inherited between versions</div>
       </section>
 
       <section id="overview" class="section-shell method-section">
         <div class="section-intro">
           <p class="eyebrow">OVERVIEW</p>
-          <h2>One reference. One loop. Real-world skills.</h2>
+          <h2>One loop. Human feedback. Real-world skills.</h2>
           <p>
-            A kick trained from one reference motion usually works for only one ball position, and getting beyond that normally means rounds of reward tuning by hand. Here, the language model does that work instead. Once a first kick policy exists, it plans each new version from the failure statistics and a short note of human feedback, so the human only watches and says what looks wrong. The best policy's rollouts, failures included, carry into the next version; its weights do not.
+            A first kick policy usually works for only a narrow set of ball positions, and widening it normally means many rounds of redesign by hand. Here each round is one version of a loop: a human watches the rollouts and gives feedback, and a coding agent reads the evaluation, the feedback and its experience library and writes the next version's changes. The rollouts of earlier versions, failures included, carry into the next version; the weights do not.
           </p>
         </div>
         <figure class="evidence-figure">
@@ -69,8 +69,8 @@
           </div>
         </figure>
               <div class="innovation-grid">
-            <article><span>01</span><h3>Single reference</h3><p>One generated reference motion starts the first version, shared by Kick and Dribble. No expert demonstration is collected for the task.</p></article>
-            <article><span>02</span><h3>LLM planning</h3><p>The LLM may change the task distribution, reward terms, domain randomization, hyperparameters and thresholds, and nothing about the evaluator.</p></article>
+            <article><span>01</span><h3>Open-source inputs</h3><p>One kick reference motion and open-source code (simulator, locomotion and motion-tracking policies) start the loop. No motion data is collected for the task.</p></article>
+            <article><span>02</span><h3>Coding agent</h3><p>The agent may change the task distribution, reward terms, domain randomization, the solver and its hyperparameters, and nothing about the evaluator. What it learns goes into an experience library.</p></article>
             <article><span>03</span><h3>Human feedback</h3><p>A human watches the best checkpoint of each version and writes a sentence, for example which behavior is weak.</p></article>
             <article><span>04</span><h3>Data inheritance</h3><p>The best policy's rollouts, failures included, fill part of every training batch of the next version, which starts from fresh weights.</p></article>
           </div>
@@ -214,8 +214,8 @@
         <p class="eyebrow">DESIGN</p>
         <h2>What stays fixed, and what changes.</h2>
         <div class="resource-grid">
-          <div class="resource-card"><h3>Fixed</h3><p>The RL solver, the evaluator, the success criteria and the real-robot evaluation grid.</p></div>
-          <div class="resource-card"><h3>Changed by the LLM</h3><p>The task distribution, reward terms, domain randomization, hyperparameters and thresholds, one version at a time.</p></div>
+          <div class="resource-card"><h3>Fixed</h3><p>The evaluator, the success criteria and the real-robot evaluation grid.</p></div>
+          <div class="resource-card"><h3>Changed by the agent</h3><p>The task distribution, reward terms, domain randomization, the solver and its hyperparameters, one version at a time, guided by human feedback.</p></div>
           <div class="resource-card"><h3>The human</h3><p>Watches the best checkpoint of each version, writes a sentence of feedback, and declares when to stop.</p></div>
         </div>
       </section>
