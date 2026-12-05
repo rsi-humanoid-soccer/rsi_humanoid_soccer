@@ -233,3 +233,24 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); letter-spacing: -0.045em; }
 .innovation-grid article { min-height: 200px; }
 .innovation-grid h3 { margin-top: 30px; }
 .evidence-grid p, .version-note { font-feature-settings: "calt" 0, "liga" 0; }  /* Manrope turns "(c)" into a copyright sign */
+
+/* 12-05 (2): hero, overview and Fig. 1 at 75% of the previous size; clip sections unchanged */
+.hero { padding: 63px 0 48px; }
+.hero h1 { font-size: clamp(1.65rem, 3.15vw, 2.9rem); margin-bottom: 18px; max-width: 690px; }
+.hero .eyebrow { font-size: 0.6rem; margin-bottom: 14px; }
+.hero-positioning { font-size: clamp(0.8rem, 1.2vw, 0.95rem); max-width: 600px; margin-bottom: 10px; }
+.hero-copy { font-size: 0.8rem; max-width: 560px; }
+.hero .authors { margin: 26px 0 20px; }
+.hero .button { font-size: 0.75rem; padding: 10px 13px; gap: 16px; }
+.signal-strip { font-size: 0.66rem; padding-top: 14px; padding-bottom: 14px; }
+#overview.method-section { padding: 69px 0; }
+#overview h2 { font-size: clamp(1.3rem, 2.25vw, 2rem); }
+#overview .section-intro > p:last-child { font-size: 0.8rem; max-width: 520px; }
+#overview .evidence-figure:first-of-type { margin-top: 56px; }
+#overview .evidence-heading h3 { font-size: 0.95rem; }
+.evidence-grid-single article { max-width: 645px; padding: 11px; }
+.evidence-grid-single p { font-size: 0.62rem; }
+#overview .innovation-grid { margin-top: 36px; }
+#overview .innovation-grid article { min-height: 150px; padding: 18px; }
+#overview .innovation-grid h3 { font-size: 0.8rem; margin-top: 22px; }
+#overview .innovation-grid p { font-size: 0.65rem; }
