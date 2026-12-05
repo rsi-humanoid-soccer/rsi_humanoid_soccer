@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="RSI-HumanoidSoccer: training Kick and Dribble skills from a single reference motion." />
-    <title>RSI-HumanoidSoccer — Kick and Dribble from a Single Reference Motion</title>
+    <meta name="description" content="RSI-HumanoidSoccer: learning generalized soccer skills with human-in-the-loop recursive self-improvement." />
+    <title>RSI-HumanoidSoccer — Learning Generalized Soccer Skills with Human-in-the-Loop Recursive Self-Improvement</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -26,7 +26,7 @@
     <main id="top">
       <section class="hero section-shell">
         <p class="eyebrow">HUMAN-IN-THE-LOOP RECURSIVE SELF-IMPROVEMENT</p>
-        <h1>Training Kick and Dribble Skills from a <em>Single Reference Motion.</em></h1>
+        <h1>Learning Generalized Soccer Skills with <em>Human-in-the-Loop Recursive Self-Improvement.</em></h1>
         <p class="hero-positioning">
           One motion is enough to teach a humanoid a complex skill.
         </p>
@@ -59,12 +59,12 @@
         <figure class="evidence-figure">
           <div class="evidence-heading">
             <p class="eyebrow">FIG. 01 · OVERVIEW</p>
-            <h3>From a reference motion to a locked policy in the real world.</h3>
+            <h3>From open-source inputs to a policy on the real robot.</h3>
           </div>
           <div class="evidence-grid evidence-grid-single">
             <article>
-              <img src="assets/figures/rsi_concept.png" alt="Overview: (a) a reference motion shown as fading robot poses, (b) the loop of training, human feedback, LLM prompt and LLM output as a diff, (c) the evaluation range painted on the simulator ground, (d) a real-robot frame." />
-              <p><strong>(a)</strong> The single reference motion. <strong>(b)</strong> One version: train two seeds, keep the best checkpoint, a human writes a sentence of feedback, the LLM outputs the changes of the next version as a diff. <strong>(c)</strong> The start range of Kick (yellow) and the target directions of Dribble (blue). <strong>(d)</strong> The policy on the real robot. Text in the fields is an example, and the frames are illustrations.</p>
+              <img src="assets/figures/rsi_concept.png" alt="Overview: (a) inputs, one kick reference motion and open-source code, (b) the loop of training, human feedback, agent input and agent output as a diff, with the experience library, (c) the kick evaluation range painted on the simulator ground, (d) a real-robot frame." />
+              <p><strong>(a)</strong> Inputs: one kick reference motion and open-source code (the simulator, a locomotion policy and a motion-tracking policy). <strong>(b)</strong> One version: train with parallel offline-to-online Q-learning (PPO for low-level velocity policies) and keep the best checkpoint; a human watches its rollouts and gives feedback; the agent reads the evaluation, the feedback and the experience library, and outputs the changes of the next version as a diff. The next version inherits the rollouts of earlier versions, failures included, and the agent writes what it learned to the experience library. <strong>(c)</strong> The start range of the ball for the Kick evaluation (yellow). <strong>(d)</strong> A policy on the real robot. Text in the fields is an example.</p>
             </article>
           </div>
         </figure>
@@ -254,7 +254,7 @@
         <div class="citation-block">
           <button id="copy-citation" class="copy-button" type="button">Copy BibTeX</button>
           <pre id="citation-text">@misc{rsi_humanoid_soccer,
-  title  = {RSI-HumanoidSoccer: Training Kick and Dribble Skills from a Single Reference Motion},
+  title  = {RSI-HumanoidSoccer: Learning Generalized Soccer Skills with Human-in-the-Loop Recursive Self-Improvement},
   author = {Anonymous},
   year   = {2026},
   note   = {Under review}
@@ -264,7 +264,7 @@
     </main>
 
     <footer class="site-footer section-shell">
-      <p>RSI-HumanoidSoccer — Training Kick and Dribble Skills from a Single Reference Motion</p>
+      <p>RSI-HumanoidSoccer — Learning Generalized Soccer Skills with Human-in-the-Loop Recursive Self-Improvement</p>
       <p>© <span id="year"></span> Anonymous authors</p>
     </footer>
 
