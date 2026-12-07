@@ -1,4 +1,4 @@
-// RSI-HumanoidSoccer project page. Authors stay anonymous while the paper is under review.
+// ReSoccer project page. Authors stay anonymous while the paper is under review.
 const project = {
   publicationNote: "Under review · 2026",
   paperUrl: "",
