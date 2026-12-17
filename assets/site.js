@@ -1,0 +1,94 @@
+// ReSoccer project page.
+const project = {
+  publicationNote: "2026",
+  paperUrl: "",
+  appendixUrl: "",
+  codeUrl: "https://github.com/rsi-humanoid-soccer/rsi_humanoid_soccer",
+};
+
+const authors = ["Xiefeng Wu", "Shu Zhang", "Gengyou Liu", "Yilan Lv", "Qixiang Han", "Zhiyang Han", "Xinchen Ma", "Yisong Ding", "Zhenhao Ma", "Mingyu Hu"];
+const corresponding = "Mingyu Hu";
+const contactEmails = [
+  "wuxiefeng@whu.edu.cn",
+  "00033521@whu.edu.cn",
+  "gengyou.liu@whu.edu.cn",
+  "2023302071174@whu.edu.cn",
+  "mingyuhu@whu.edu.cn",
+];
+document.querySelector("#authors").innerHTML =
+  "<span><strong>" + authors.map((name) => name === corresponding ? name + "<sup>*</sup>" : name).join(", ") +
+  "</strong><small>Wuhan University · <sup>*</sup>Corresponding author</small>" +
+  "<small>" + contactEmails.map((e) => '<a href="mailto:' + e + '">' + e + "</a>").join(", ") + "</small>" +
+  "</span>";
+document.querySelector("#publication-note").textContent = project.publicationNote;
+document.querySelector("#year").textContent = new Date().getFullYear();
+
+function configureResource(linkSelector, cardSelector, url) {
+  if (!url) return;
+  const card = document.querySelector(cardSelector);
+  if (linkSelector) document.querySelector(linkSelector).href = url;
+  card.href = url;
+  card.removeAttribute("aria-disabled");
+  card.classList.remove("resource-card-disabled");
+  card.querySelector(".resource-status").textContent = "OPEN ↗";
+}
+
+document.querySelector("#code-link").href = project.codeUrl;
+document.querySelector("#code-card").href = project.codeUrl;
+configureResource("#paper-link", "#paper-card", project.paperUrl);
+configureResource(null, "#appendix-card", project.appendixUrl);
+
+document.querySelector("#copy-citation").addEventListener("click", async (event) => {
+  const citation = document.querySelector("#citation-text").textContent;
+  await navigator.clipboard.writeText(citation);
+  event.currentTarget.textContent = "Copied";
+  window.setTimeout(() => { event.currentTarget.textContent = "Copy BibTeX"; }, 1600);
+});
+
+const interactiveVideos = document.querySelectorAll(".hero-clip video, .clip-grid video");
+interactiveVideos.forEach((video) => {
+  const sourcePath = video.querySelector("source").getAttribute("src");
+  video.poster = sourcePath.replace("assets/videos/", "assets/posters/").replace(/\.mp4$/, ".jpg");
+  const shell = document.createElement("div");
+  shell.className = "video-shell";
+  video.parentNode.insertBefore(shell, video);
+  shell.append(video);
+});
+
+const videoObserver = new IntersectionObserver(
+  (entries) => entries.forEach((entry) => { if (!entry.isIntersecting) entry.target.pause(); }),
+  { threshold: 0.2 },
+);
+interactiveVideos.forEach((video) => videoObserver.observe(video));
+
+document.querySelectorAll(".clip-grid").forEach((clipGrid) => {
+  let startClientX = 0, startScrollLeft = 0, isDragging = false;
+  clipGrid.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || event.target !== clipGrid) return;
+    startClientX = event.clientX; startScrollLeft = clipGrid.scrollLeft; isDragging = false;
+    clipGrid.setPointerCapture(event.pointerId); clipGrid.classList.add("is-dragging");
+  });
+  clipGrid.addEventListener("pointermove", (event) => {
+    if (!clipGrid.hasPointerCapture(event.pointerId)) return;
+    const distance = event.clientX - startClientX;
+    if (Math.abs(distance) > 4) { isDragging = true; clipGrid.scrollLeft = startScrollLeft - distance; event.preventDefault(); }
+  });
+  function finishDrag(event) {
+    if (!clipGrid.hasPointerCapture(event.pointerId)) return;
+    clipGrid.releasePointerCapture(event.pointerId); clipGrid.classList.remove("is-dragging");
+    if (isDragging) { clipGrid.dataset.suppressVideoClick = "true"; window.setTimeout(() => delete clipGrid.dataset.suppressVideoClick, 0); }
+  }
+  clipGrid.addEventListener("pointerup", finishDrag);
+  clipGrid.addEventListener("pointercancel", finishDrag);
+  clipGrid.addEventListener("click", (event) => {
+    if (clipGrid.dataset.suppressVideoClick) { event.preventDefault(); event.stopPropagation(); delete clipGrid.dataset.suppressVideoClick; }
+  }, true);
+});
+
+// version strip: play the clips while they are on screen
+const stripVideos = document.querySelectorAll(".version-strip video");
+const stripObserver = new IntersectionObserver(
+  (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }),
+  { threshold: 0.35 },
+);
+stripVideos.forEach((v) => stripObserver.observe(v));

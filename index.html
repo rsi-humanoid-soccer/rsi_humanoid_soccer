@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="ReSoccer: learning generalized humanoid soccer skills via human-in-the-loop recursive improvement." />
+    <title>ReSoccer — Learning Generalized Humanoid Soccer Skills via Human-in-the-Loop Recursive Improvement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="ReSoccer home">ReSoccer<span>.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#videos">Videos</a>
+        <a href="#design">Design</a>
+        <a href="#resources">Resources</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="header-link" href="https://github.com/rsi-humanoid-soccer/rsi_humanoid_soccer" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <p class="eyebrow">RESOCCER</p>
+        <h1>Learning Generalized Humanoid Soccer Skills via <em>Human&#8209;in&#8209;the&#8209;Loop Recursive Improvement.</em></h1>
+        <p class="hero-positioning">
+          A coding agent refines each skill over successive versions, and a locomotion policy, a scripted expert and every earlier version enter the next one as data.
+        </p>
+        <p class="hero-copy">
+          Each version is trained from fresh weights with parallel offline-to-online Q-learning and scored by a frozen evaluator. An LLM coding agent designs the next version from the score, rollout feedback and an experience library of what earlier versions taught; on the K1 chains a human also gave feedback on some versions. In simulation, kicking, omnidirectional dribbling and ball stopping on the Booster K1 reach the full range of their initial conditions without a motion dataset, and the kick and the dribble run on the real robot.
+        </p>
+        <div class="authors" id="authors" aria-label="Authors"></div>
+        <div class="hero-actions">
+          <a class="button button-primary" id="paper-link" href="#resources">Paper <span>↓</span></a>
+          <a class="button button-secondary" id="code-link" href="https://github.com/rsi-humanoid-soccer/rsi_humanoid_soccer" target="_blank" rel="noreferrer">Code <span>↗</span></a>
+        </div>
+        <p class="publication-note" id="publication-note"></p>
+
+      </section>
+
+      <section class="signal-strip" aria-label="Overview">
+        <div><span class="signal-number">01</span> Human feedback on some versions</div>
+        <div><span class="signal-number">02</span> Agent-written changes and an experience library</div>
+        <div><span class="signal-number">03</span> Data inherited between versions</div>
+      </section>
+
+      <section id="supp-video" class="section-shell" style="padding: 72px 0 24px;">
+        <p class="eyebrow">VIDEO</p>
+        <video controls playsinline preload="metadata" poster="assets/posters/supp/resoccer_supp.jpg" style="aspect-ratio: 16 / 9; background: #000; display: block; margin: 0 auto; width: 75%;">
+          <source src="assets/videos/supp/resoccer_supp.mp4" type="video/mp4">
+        </video>
+      </section>
+
+      <section id="overview" class="section-shell method-section">
+        <div class="section-intro">
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>One loop. Prior knowledge as data. Real-world skills.</h2>
+          <p>
+            A first soccer policy usually works for only a narrow set of initial conditions, and widening it normally means redesigning it by hand, with a separate mechanism for each kind of prior knowledge it reuses. Here each round is one version of a loop: an LLM coding agent reads the frozen evaluation, rollout feedback and its experience library, and writes the next version's changes; on the K1 chains a human also gave feedback on some versions. A locomotion policy, a scripted expert and the rollouts of earlier versions, failures included, enter the next version as data; the weights do not carry over.
+          </p>
+        </div>
+        <figure class="evidence-figure">
+          <div class="evidence-heading">
+            <p class="eyebrow">FIG. 01 · OVERVIEW</p>
+            <h3>From open-source inputs to a policy on the real robot.</h3>
+          </div>
+          <div class="evidence-grid evidence-grid-single">
+            <article>
+              <img src="assets/figures/rsi_concept.png" alt="Overview: (a) inputs, one kick reference motion and open-source code, (b) the loop of training, human feedback, agent input and agent output as a diff, with the experience library, (c) the kick evaluation range painted on the simulator ground, (d) a real-robot frame." />
+              <p><strong>(a)</strong> Inputs: one kick reference motion and open-source code (the simulator, a locomotion policy and a motion-tracking policy). <strong>(b)</strong> One version: train with parallel offline-to-online Q-learning (PPO for low-level velocity policies) and keep the best checkpoint; on the K1 chains a human sometimes watches its rollouts and gives feedback; the agent reads the evaluation, rollout feedback and the experience library, and outputs the changes of the next version as a diff. The next version inherits the rollouts of earlier versions, failures included, and the agent writes what it learned to the experience library. <strong>(c)</strong> The start range of the ball for the Kick evaluation (yellow). <strong>(d)</strong> A policy on the real robot. Text in the fields is an example.</p>
+            </article>
+          </div>
+        </figure>
+              <div class="innovation-grid">
+            <article><span>01</span><h3>Open-source inputs</h3><p>One kick reference motion and open-source code (simulator, locomotion and motion-tracking policies) start the loop. No motion data is collected for the task.</p></article>
+            <article><span>02</span><h3>Coding agent</h3><p>The agent may change the task distribution, reward terms, domain randomization, the solver and its hyperparameters, and nothing about the evaluator. What it learns goes into an experience library.</p></article>
+            <article><span>03</span><h3>Human feedback</h3><p>On the K1 chains, a human watched the best checkpoint of some versions and wrote a sentence, for example which behavior is weak. The G1 runs had no human feedback.</p></article>
+            <article><span>04</span><h3>Data inheritance</h3><p>The best policy's rollouts, failures included, fill part of every training batch of the next version, which starts from fresh weights.</p></article>
+          </div>
+          <figure class="evidence-figure">
+            <div class="evidence-heading">
+              <p class="eyebrow">FIG. 02 · GENERATIONS</p>
+              <h3>The same task, generation by generation.</h3>
+            </div>
+            <p class="version-row-label">KICK</p>
+            <div class="version-strip version-strip-4">
+              <figure class="version-card">
+                <span class="version-badge">gen 1</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/kick_gen1.jpg"><source src="assets/videos/generations/kick_gen1.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ scripted expert: walk, then tracked kick</li><li>B1 28.1% · fall 0%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 2</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/kick_gen2.jpg"><source src="assets/videos/generations/kick_gen2.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ Q-learning student, ±30°</li><li>B1 57.4% · fall 42.2%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 3</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/kick_gen3.jpg"><source src="assets/videos/generations/kick_gen3.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ hybrid expert: walk, then gen 2</li><li>B1 98.5% · fall 3.3%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 4</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/kick_gen4.jpg"><source src="assets/videos/generations/kick_gen4.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ ball bearing ±80°</li><li class="add">+ data of gens 1–3</li><li>B1 99.3% · fall 1.9%</li></ul>
+              </figure>
+            </div>
+            <figcaption class="version-note">Generations of the Kick policy, each run in the frozen ±80° environment from the same initial state (ball at −60°, 1.0 m). Under each generation, what it changes with respect to the previous one, and its frozen-evaluation scores over 270 trials (B1: real contact, ball moved at least 1 m, direction error at most 60°).</figcaption>
+            <p class="version-row-label">DRIBBLE</p>
+            <div class="version-strip version-strip-4">
+              <figure class="version-card">
+                <span class="version-badge">gen 1</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/dribble_gen1.jpg"><source src="assets/videos/generations/dribble_gen1.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ hierarchical PPO teacher</li><li>switch 96.5% · fall 1.0%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 2</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/dribble_gen2.jpg"><source src="assets/videos/generations/dribble_gen2.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ one-network student, 20 joints (DAgger)</li><li>switch 95.3% · fall 1.6%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 3</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/dribble_gen3.jpg"><source src="assets/videos/generations/dribble_gen3.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ 500 DAgger iterations</li><li>switch 96.5% · fall 1.4%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 4</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/dribble_gen4.jpg"><source src="assets/videos/generations/dribble_gen4.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ 250 DAgger iterations</li><li>switch 98.0% · fall 0.2%</li></ul>
+              </figure>
+            </div>
+            <figcaption class="version-note">Generations of the Dribble policy from the run that was given the G1 and K1 experience library, each recorded from the same initial state; the target direction changes after 10 s, and each clip shows seconds 4 to 16. Under each generation, what it changes with respect to the previous one, and its frozen-evaluation scores (direction-switch success over 256 trials, fall rate over 512).</figcaption>
+            <p class="version-row-label">DRIBBLE · Q-LEARNING</p>
+            <div class="version-strip version-strip-4">
+              <figure class="version-card">
+                <span class="version-badge">gen 1</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/dribble_q_gen1.jpg"><source src="assets/videos/generations/dribble_q_gen1.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ straight-line Q-learning student</li><li>switch 0.0% · fall 2.3%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 2</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/dribble_q_gen2.jpg"><source src="assets/videos/generations/dribble_q_gen2.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ larger ball-velocity reward</li><li>switch 12.1% · fall 4.3%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 3</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/dribble_q_gen3.jpg"><source src="assets/videos/generations/dribble_q_gen3.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ ball speed cap</li><li class="add">+ near-ball reward</li><li>switch 46.1% · fall 7.8%</li></ul>
+              </figure>
+              <figure class="version-card">
+                <span class="version-badge">gen 4</span>
+                <video muted loop playsinline preload="none" poster="assets/posters/generations/dribble_q_gen4.jpg"><source src="assets/videos/generations/dribble_q_gen4.mp4" type="video/mp4" /></video>
+                <ul class="diff"><li class="add">+ omnidirectional targets</li><li>switch 77.3% · fall 0.8%</li></ul>
+              </figure>
+            </div>
+            <figcaption class="version-note">Generations of the Dribble policy trained with Q-learning, each inheriting the rollouts of the previous one and recorded in the frozen omnidirectional environment from the same initial state; the target direction changes after 10 s, and each clip shows seconds 4 to 16. Under each generation, what it changes with respect to the previous one, and its frozen-evaluation scores over 256 trials (direction-switch success and fall rate).</figcaption>
+          </figure>
+      </section>
+
+      <section id="videos" class="research-section">
+        <div class="section-shell">
+          <p class="eyebrow">REAL ROBOT</p>
+          <h2>Kick and Dribble on a real humanoid.</h2>
+          <div class="task-list">
+            <article class="task-row">
+              <header class="task-summary">
+                <p class="research-tag">BASELINE · 10 CLIPS</p>
+                <h3>Booster default kick</h3>
+                <p>The kick policy that ships with the robot, for comparison.</p>
+              </header>
+              <div class="clip-grid">
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_1.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_2.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_3.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_4.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_5.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_6.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_7.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_8.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_9.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/booster_10.mp4" type="video/mp4" /></video>
+              </div>
+            </article>
+            <article class="task-row">
+              <header class="task-summary">
+                <p class="research-tag">OURS · 8 CLIPS</p>
+                <h3>Our kick</h3>
+                <p>Our kick policy.</p>
+              </header>
+              <div class="clip-grid">
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_1.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_2.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_3.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_4.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_5.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_6.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_7.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/our_8.mp4" type="video/mp4" /></video>
+              </div>
+            </article>
+            <article class="task-row">
+              <header class="task-summary">
+                <p class="research-tag">DRIBBLE · 3 CLIPS</p>
+                <h3>Dribble</h3>
+                <p>Carrying the ball while following changes of direction.</p>
+              </header>
+              <div class="clip-grid">
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/dribble_1.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/dribble_2.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/dribble_3.mp4" type="video/mp4" /></video>
+              </div>
+            </article>
+            <article class="task-row">
+              <header class="task-summary">
+                <p class="research-tag">NAVIGATION + KICK · 4 CLIPS</p>
+                <h3>Navigation and kick</h3>
+                <p>The kick combined with a navigation policy: the robot walks to the ball and kicks it, and the kick works as well as when it is tested alone.</p>
+              </header>
+              <div class="clip-grid">
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/nav_1.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/nav_2.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/nav_3.mp4" type="video/mp4" /></video>
+                <video controls muted loop playsinline preload="none"><source src="assets/videos/real/nav_4.mp4" type="video/mp4" /></video>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="design" class="section-shell resources-section">
+        <p class="eyebrow">DESIGN</p>
+        <h2>What stays fixed, and what changes.</h2>
+        <div class="resource-grid">
+          <div class="resource-card"><h3>Fixed</h3><p>The evaluator, the success criteria and the real-robot evaluation grid.</p></div>
+          <div class="resource-card"><h3>Changed by the agent</h3><p>The task distribution, reward terms, domain randomization, the solver and its hyperparameters, one version at a time, from the evaluation, rollout feedback and the experience library.</p></div>
+          <div class="resource-card"><h3>The human</h3><p>On the K1 chains only: watches the best checkpoint of some versions, writes a sentence of feedback, and declares when to stop.</p></div>
+        </div>
+      </section>
+
+      <section id="resources" class="section-shell resources-section">
+        <p class="eyebrow">RESOURCES</p>
+        <h2>Project materials.</h2>
+        <div class="resource-grid">
+          <a id="paper-card" class="resource-card resource-card-disabled" href="#" aria-disabled="true">
+            <span class="resource-icon">↙</span>
+            <h3>Paper</h3>
+            <p>Publication PDF will be linked here.</p>
+            <span class="resource-status">COMING SOON</span>
+          </a>
+          <a id="code-card" class="resource-card" href="https://github.com/rsi-humanoid-soccer/rsi_humanoid_soccer" target="_blank" rel="noreferrer">
+            <span class="resource-icon">⌘</span>
+            <h3>Code</h3>
+            <p>This project page; training code and configurations will follow.</p>
+            <span class="resource-status">OPEN ↗</span>
+          </a>
+          <a id="appendix-card" class="resource-card resource-card-disabled" href="#" aria-disabled="true">
+            <span class="resource-icon">＋</span>
+            <h3>Appendix</h3>
+            <p>Additional technical detail and experimental protocol.</p>
+            <span class="resource-status">COMING SOON</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="citation" class="section-shell citation-section">
+        <div>
+          <p class="eyebrow">CITATION</p>
+          <h2>Reference this work.</h2>
+        </div>
+        <div class="citation-block">
+          <button id="copy-citation" class="copy-button" type="button">Copy BibTeX</button>
+          <pre id="citation-text">@misc{resoccer2026,
+  title  = {ReSoccer: Learning Generalized Humanoid Soccer Skills via Human-in-the-Loop Recursive Improvement},
+  author = {Wu, Xiefeng and Zhang, Shu and Liu, Gengyou and Lv, Yilan and Han, Qixiang and Han, Zhiyang and Ma, Xinchen and Ding, Yisong and Ma, Zhenhao and Hu, Mingyu},
+  year   = {2026}
+}</pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <p>ReSoccer — Learning Generalized Humanoid Soccer Skills via Human-in-the-Loop Recursive Improvement</p>
+      <p>© <span id="year"></span> Wuhan University</p>
+    </footer>
+
+    <script src="assets/site.js"></script>
+  </body>
+</html>
