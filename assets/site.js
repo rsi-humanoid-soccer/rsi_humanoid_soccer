@@ -1,7 +1,7 @@
 // ReSoccer project page.
 const project = {
   publicationNote: "2026",
-  paperUrl: "",
+  paperUrl: "https://arxiv.org/abs/2612.28589",
   appendixUrl: "",
   codeUrl: "https://github.com/rsi-humanoid-soccer/rsi_humanoid_soccer",
 };
